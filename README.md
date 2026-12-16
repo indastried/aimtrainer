@@ -1,14 +1,14 @@
 # AimTrainer
 
-[![CI](https://github.com/YOUR_NAME/aimtrainer/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_NAME/aimtrainer/actions/workflows/ci.yml)
+[![CI](https://github.com/indastried/aimtrainer/actions/workflows/ci.yml/badge.svg)](https://github.com/indastried/aimtrainer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Русский** · [English](#english)
 
 Аим-тренер для Windows на чистом Go. Один `.exe` около 2 МБ, **без внешних зависимостей**: окно, отрисовка, звук и ввод сделаны напрямую через WinAPI (`user32`, `gdi32`, `gdiplus`, `winmm`) без cgo.
 
-<!-- Положите сюда скриншот или GIF: docs/screenshot.png -->
-![Скриншот](docs/screenshot.png)
+<!-- Положите сюда скриншот или GIF: screenshot.png -->
+![Скриншот](screenshot.png)
 
 ## Возможности
 
