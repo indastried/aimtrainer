@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet (linux, logic)
+        run: go vet ./...
+      - name: vet (windows)
+        run: GOOS=windows GOARCH=amd64 go vet ./...
+      - name: test
+        run: go test -race -cover ./...
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: build exe
+        shell: bash
+        run: |
+          CGO_ENABLED=0 go build -trimpath -ldflags "-H=windowsgui -s -w" -o AimTrainer.exe .
+          sha256sum AimTrainer.exe | tee AimTrainer.exe.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AimTrainer
+          path: |
+            AimTrainer.exe
+            AimTrainer.exe.sha256
+      - name: publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            AimTrainer.exe
+            AimTrainer.exe.sha256
